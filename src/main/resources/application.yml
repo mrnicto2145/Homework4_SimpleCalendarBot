@@ -1,0 +1,4 @@
+telegram:
+  token: ${API_KEY}
+game:
+  key-secret: ${KEY_SECRET}

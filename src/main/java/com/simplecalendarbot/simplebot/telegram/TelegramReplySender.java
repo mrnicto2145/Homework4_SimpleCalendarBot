@@ -1,6 +1,7 @@
 package com.simplecalendarbot.simplebot.telegram;
 
 import com.simplecalendarbot.simplebot.core.Button;
+import com.simplecalendarbot.simplebot.core.MessageSender;
 import com.simplecalendarbot.simplebot.core.Reply;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,7 +19,7 @@ import java.util.List;
  * Переводит {@link Reply} в методы Telegram Bot API и отправляет их.
  */
 @Component
-public class TelegramReplySender {
+public class TelegramReplySender implements MessageSender {
 
     private static final Logger LOG = LoggerFactory.getLogger(TelegramReplySender.class);
 
@@ -34,6 +35,7 @@ public class TelegramReplySender {
      * @param chatId идентификатор чата
      * @param reply  ответ
      */
+    @Override
     public void send(long chatId, Reply reply) {
         SendMessage.SendMessageBuilder<?, ?> builder = SendMessage.builder()
                 .chatId(chatId)

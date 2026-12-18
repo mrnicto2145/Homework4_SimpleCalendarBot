@@ -12,3 +12,5 @@ calendar:
   base-url: https://isdayoff.ru
   country: ru
   timeout: 5s
+bot:
+  zone: Asia/Yekaterinburg

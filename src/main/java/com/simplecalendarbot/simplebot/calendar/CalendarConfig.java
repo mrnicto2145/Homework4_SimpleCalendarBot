@@ -1,5 +1,6 @@
 package com.simplecalendarbot.simplebot.calendar;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -7,6 +8,7 @@ import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
 
 import java.time.Clock;
+import java.time.ZoneId;
 
 /**
  * Собирает календарь: isdayoff.ru с кэшем и запасным вариантом.
@@ -32,7 +34,7 @@ public class CalendarConfig {
 
     /** Часы приложения: в тестах их можно подменить фиксированными. */
     @Bean
-    public Clock clock() {
-        return Clock.systemDefaultZone();
+    public Clock clock(@Value("${bot.zone}") String zone) {
+        return Clock.system(ZoneId.of(zone));
     }
 }

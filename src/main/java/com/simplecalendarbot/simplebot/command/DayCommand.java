@@ -2,6 +2,7 @@ package com.simplecalendarbot.simplebot.command;
 
 import com.simplecalendarbot.simplebot.calendar.DayType;
 import com.simplecalendarbot.simplebot.calendar.WorkCalendar;
+import com.simplecalendarbot.simplebot.core.DateFormats;
 import com.simplecalendarbot.simplebot.core.IncomingMessage;
 import com.simplecalendarbot.simplebot.core.Reply;
 import org.springframework.core.annotation.Order;
@@ -11,7 +12,6 @@ import java.time.Clock;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.time.format.ResolverStyle;
 import java.time.format.TextStyle;
 import java.util.List;
 import java.util.Locale;
@@ -23,9 +23,8 @@ import java.util.Locale;
 @Order(3)
 public class DayCommand implements Command {
 
-    private static final DateTimeFormatter FORMAT =
-            DateTimeFormatter.ofPattern("dd.MM.uuuu").withResolverStyle(ResolverStyle.STRICT);
-    private static final Locale RU = Locale.forLanguageTag("ru");
+    private static final DateTimeFormatter FORMAT = DateFormats.DATE;
+    private static final Locale RU = DateFormats.RU;
 
     private final WorkCalendar calendar;
     private final Clock clock;

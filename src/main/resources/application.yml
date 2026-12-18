@@ -8,3 +8,7 @@ telegram:
   token: ${API_KEY}
 game:
   key-secret: ${KEY_SECRET}
+calendar:
+  base-url: https://isdayoff.ru
+  country: ru
+  timeout: 5s

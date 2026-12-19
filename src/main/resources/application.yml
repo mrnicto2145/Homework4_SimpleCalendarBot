@@ -2,11 +2,19 @@ spring:
   main:
     web-application-type: none
   config:
-    import: optional:file:.env[.properties]
+    import: 
+      - optional:file:.env[.properties]
+      - classpath:game/questions.yml
     
 telegram:
   token: ${API_KEY}
 game:
+  quiz-questions: 2
+  attempts-per-question: 3
+  max-key-attempts: 50
+  hint-after-wrong-keys: 3
+  key-length: 8
+  color-delta: 6
   key-secret: ${KEY_SECRET}
 calendar:
   base-url: https://isdayoff.ru

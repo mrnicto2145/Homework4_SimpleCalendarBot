@@ -6,9 +6,12 @@ import com.simplecalendarbot.simplebot.complaint.ComplaintService;
 import com.simplecalendarbot.simplebot.core.DateFormats;
 import com.simplecalendarbot.simplebot.core.IncomingMessage;
 import com.simplecalendarbot.simplebot.core.Reply;
+import com.simplecalendarbot.simplebot.game.GameService;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
+
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -19,9 +22,11 @@ import java.util.List;
 public class ComplaintCommand implements Command {
 
     private final ComplaintService service;
+    private final GameService game;
 
-    public ComplaintCommand(ComplaintService service) {
+    public ComplaintCommand(ComplaintService service, GameService game) {
         this.service = service;
+        this.game = game;
     }
 
     @Override
@@ -39,12 +44,14 @@ public class ComplaintCommand implements Command {
         try {
             Complaint complaint = service.create(message.chatId(), args);
             String days = String.format(DateFormats.RU, "%,d", service.daysLeft(complaint));
-            return List.of(Reply.text("""
+            List<Reply> replies = new ArrayList<>();
+            replies.add(Reply.text("""
                     Жалоба №%d зарегистрирована.
-                    Ожидаемый срок рассмотрения: %s (%s дн.)
-                    Следить за статусом: /status"""
+                    Ожидаемый срок рассмотрения: %s (%s дн.)"""
                     .formatted(complaint.id(),
                             complaint.shownDeadline().format(DateFormats.DATE), days)));
+            replies.addAll(game.start(message.chatId(), complaint.id()));
+            return replies;
         } catch (ComplaintException e) {
             return List.of(Reply.text(e.getMessage()));
         }

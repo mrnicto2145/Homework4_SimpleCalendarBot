@@ -6,13 +6,16 @@ import com.simplecalendarbot.simplebot.core.Reply;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
+import org.telegram.telegrambots.meta.api.methods.send.SendDocument;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
+import org.telegram.telegrambots.meta.api.objects.InputFile;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKeyboardButton;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKeyboardRow;
 import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 import org.telegram.telegrambots.meta.generics.TelegramClient;
 
+import java.io.ByteArrayInputStream;
 import java.util.List;
 
 /**
@@ -37,6 +40,10 @@ public class TelegramReplySender implements MessageSender {
      */
     @Override
     public void send(long chatId, Reply reply) {
+        if (reply.hasDocument()) {
+            sendDocument(chatId, reply);
+            return;
+        }
         SendMessage.SendMessageBuilder<?, ?> builder = SendMessage.builder()
                 .chatId(chatId)
                 .text(reply.getText());
@@ -47,6 +54,20 @@ public class TelegramReplySender implements MessageSender {
             telegramClient.execute(builder.build());
         } catch (TelegramApiException e) {
             LOG.error("Не удалось отправить сообщение в чат {}", chatId, e);
+        }
+    }
+
+    private void sendDocument(long chatId, Reply reply) {
+        SendDocument document = SendDocument.builder()
+                .chatId(chatId)
+                .document(new InputFile(new ByteArrayInputStream(reply.getDocument()),
+                        reply.getDocumentName()))
+                .caption(reply.getText())
+                .build();
+        try {
+            telegramClient.execute(document);
+        } catch (TelegramApiException e) {
+            LOG.error("Не удалось отправить документ в чат {}", chatId, e);
         }
     }
 

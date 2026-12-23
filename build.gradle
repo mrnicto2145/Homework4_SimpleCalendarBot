@@ -23,7 +23,7 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.telegram:telegrambots-springboot-longpolling-starter:10.1.0'
-    implementation 'org.telegram:telegrambots-client'
+    implementation 'org.telegram:telegrambots-client:10.1.0'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
 
